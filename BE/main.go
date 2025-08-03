@@ -5,6 +5,7 @@ import (
 	"wan-api-kol-event/Controllers"
 	"wan-api-kol-event/Initializers"
 
+	"github.com/gin-contrib/cors"
 	"github.com/gin-gonic/gin"
 )
 
@@ -16,11 +17,14 @@ func init() {
 func main() {
 	r := gin.Default()
 
-	// Define your Gin routes here
+	// Enable CORS (cho frontend gọi được API)
+	r.Use(cors.Default())
+
+	// Định nghĩa route trực tiếp ở đây
 	r.GET("/kols", Controllers.GetKolsController)
 
 	// Run Gin server
-	if err := r.Run(":8081"); err != nil {
+	if err := r.Run(":8080"); err != nil {
 		log.Println("Failed to start server")
 	}
 }

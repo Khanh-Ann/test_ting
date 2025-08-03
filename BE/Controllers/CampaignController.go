@@ -29,7 +29,7 @@ func GetKolsController(context *gin.Context) {
 		KolsVM.PageIndex = 1 // * change this to the actual page index from the request
 		KolsVM.PageSize = 10 // * change this to the actual page size from the request
 		KolsVM.Guid = guid
-		context.JSON(http.StatusInternalServerError, KolsVM)
+		context.JSON(http.StatusOK, KolsVM)
 		return
 	}
 
