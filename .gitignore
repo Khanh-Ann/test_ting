@@ -8,3 +8,4 @@ node_modules/
 *.msi
 *.node
 go1.24.5.windows-amd64.msi
+FE/node_modules/
